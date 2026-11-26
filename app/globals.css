@@ -59,7 +59,7 @@ html {
     --muted-foreground: 240 5% 65%; /* zinc-400 */
     --accent: 240 4% 16%;
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 63% 45%;
+    --destructive: 0 84% 65%; /* red-400: readable error text on dark backgrounds */
     --destructive-foreground: 0 0% 98%;
     --border: 240 5% 26%;
     --input: 240 5% 26%;

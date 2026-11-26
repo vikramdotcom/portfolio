@@ -3,6 +3,7 @@ import "./globals.css"
 import Navbar from "@/components/layout/navbar"
 import Footer from "@/components/layout/footer"
 import { MobileCta } from "@/components/layout/mobile-cta"
+import { AnalyticsListener } from "@/components/layout/analytics-listener"
 import { ThemeProvider } from "@/components/layout/theme-provider"
 import { site } from "@/content/site"
 import { Poppins } from "next/font/google"
@@ -119,6 +120,7 @@ export default function RootLayout({
           <MobileCta />
         </ThemeProvider>
         <Analytics />
+        <AnalyticsListener />
       </body>
     </html>
   )

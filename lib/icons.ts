@@ -3,6 +3,17 @@
  * stay plain, serializable data. Add an icon here before using it in /content.
  */
 import {
+  LifeBuoy,
+  PenTool,
+  Phone,
+  Wrench,
+  LayoutTemplate,
+  ShoppingCart,
+  Rocket,
+  ClipboardList,
+  CheckCircle,
+  Calendar,
+  Bot,
   Award,
   Box,
   Briefcase,
@@ -38,6 +49,17 @@ import {
 } from "lucide-react"
 
 export const icons = {
+  LifeBuoy,
+  PenTool,
+  Phone,
+  Wrench,
+  LayoutTemplate,
+  ShoppingCart,
+  Rocket,
+  ClipboardList,
+  CheckCircle,
+  Calendar,
+  Bot,
   Award,
   Box,
   Briefcase,

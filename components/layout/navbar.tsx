@@ -75,7 +75,12 @@ export default function Navbar() {
             })}
             <ThemeToggle />
             <Button asChild size="sm" className="ml-2 rounded-full px-4">
-              <a href="#contact" onClick={(e) => handleNav(e, "#contact")}>
+              <a
+                href="#contact"
+                onClick={(e) => handleNav(e, "#contact")}
+                data-track="cta_start_project"
+                data-track-label="navbar"
+              >
                 Start a Project
               </a>
             </Button>
@@ -123,7 +128,12 @@ export default function Navbar() {
               })}
               <div className="mt-3 border-t border-border pt-4">
                 <Button asChild className="h-11 w-full rounded-full">
-                  <a href="#contact" onClick={(e) => handleNav(e, "#contact")}>
+                  <a
+                    href="#contact"
+                    onClick={(e) => handleNav(e, "#contact")}
+                    data-track="cta_start_project"
+                    data-track-label="navbar"
+                  >
                     Start a Project
                   </a>
                 </Button>

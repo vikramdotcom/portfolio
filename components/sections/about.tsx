@@ -74,10 +74,10 @@ export default function AboutSection() {
                 <div className="mt-6 rounded-lg border border-primary/30 bg-primary/10 p-4">
                   <div className="mb-2 flex items-center">
                     <Target className="mr-2 h-5 w-5 text-brand" aria-hidden="true" />
-                    <span className="font-semibold text-brand">Currently Looking For:</span>
+                    <span className="font-semibold text-brand">Working With Me</span>
                   </div>
                   <ul className="ml-7 list-disc space-y-1 text-sm text-foreground/80">
-                    {about.lookingFor.map((item) => (
+                    {about.workingWithMe.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
@@ -166,7 +166,7 @@ export default function AboutSection() {
                 title="Let's Connect"
                 label="View LinkedIn Profile"
                 href={linkedin.href}
-                note="Ready to start immediately"
+                note="Recommendations and work history"
               />
             )}
             {github && (
@@ -174,7 +174,7 @@ export default function AboutSection() {
                 title="View Latest Projects"
                 label="View my GitHub"
                 href={github.href}
-                note="Ready to work immediately"
+                note="Open-source code and experiments"
               />
             )}
           </Reveal>

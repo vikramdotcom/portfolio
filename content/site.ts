@@ -30,6 +30,13 @@ export const site = {
     remoteNote: "Open to Remote Work",
   },
   responseTime: "Response within 24 hours",
+  /** TODO(vikram): add a Cal.com / Calendly link to show a "Book a call" button. */
+  bookingUrl: "",
+  /** Turn whole sections on or off without touching code. */
+  sections: {
+    testimonials: true,
+    pricing: true,
+  },
 } as const
 
 export const socials: SocialLink[] = [
@@ -41,13 +48,16 @@ export const socials: SocialLink[] = [
   { name: "Medium", href: "https://medium.com/@vkram", icon: "Medium" },
 ]
 
-export const navItems: NavItem[] = [
-  { name: "Home", href: "#home", icon: "Home" },
+const allNavItems: NavItem[] = [
+  { name: "Services", href: "#services", icon: "Code" },
+  { name: "Work", href: "#projects", icon: "Briefcase" },
+  { name: "Pricing", href: "#pricing", icon: "Award" },
   { name: "About", href: "#about", icon: "User" },
-  { name: "Skills", href: "#skills", icon: "Code" },
-  { name: "Projects", href: "#projects", icon: "Briefcase" },
-  { name: "Experience", href: "#experience", icon: "Award" },
+  { name: "FAQ", href: "#faq", icon: "MessageSquare" },
   { name: "Contact", href: "#contact", icon: "Mail" },
 ]
+
+/** Navbar links; links to sections that are switched off are hidden. */
+export const navItems = allNavItems.filter((item) => item.href !== "#pricing" || site.sections.pricing)
 
 export const getSocial = (name: string) => socials.find((s) => s.name === name)

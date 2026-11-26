@@ -61,7 +61,7 @@ export default function HeroSection() {
               asChild
               className="h-12 w-full rounded-full px-8 text-base font-semibold shadow-lg shadow-primary/25 sm:w-auto"
             >
-              <a href="#contact">
+              <a href="#contact" data-track="cta_start_project" data-track-label="hero">
                 Start a Project
                 <ArrowRight aria-hidden="true" />
               </a>

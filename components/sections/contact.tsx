@@ -1,13 +1,9 @@
-"use client"
-
-import { useForm, ValidationError } from "@formspree/react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { CheckCircle, Mail, MessageSquare, Send, User } from "lucide-react"
+import { CalendarDays, Clock, Mail, MapPin } from "lucide-react"
+import { contact } from "@/content/contact"
 import { site, socials } from "@/content/site"
 import { icons } from "@/lib/icons"
+import { Button } from "@/components/ui/button"
+import ProjectBriefForm from "@/components/sections/project-brief-form"
 
 /** Brand hover styles, keyed by social network name. */
 const socialStyles: Record<string, string> = {
@@ -19,201 +15,86 @@ const socialStyles: Record<string, string> = {
   Medium: "hover:text-green-600 hover:bg-green-500/10 dark:hover:text-green-400",
 }
 
-// Formspree form IDs are public (they ship to the browser), so a fallback is safe.
-const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "xpwzljbl"
-
-const ContactPage = () => {
-  const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID)
-
-  if (state.succeeded) {
-    return (
-      <section
-        id="contact"
-        aria-label="Contact"
-        className="flex min-h-screen items-center justify-center bg-background p-6"
-      >
-        <Card className="mx-auto w-full max-w-md border border-border bg-card/50 p-8 shadow-2xl">
-          <CardContent className="space-y-6 text-center">
-            <CheckCircle className="mx-auto h-16 w-16 text-green-600 dark:text-green-400" />
-            <div className="space-y-3">
-              <h2 className="text-3xl font-bold text-foreground" role="status">
-                Message Sent Successfully!
-              </h2>
-              <p className="text-lg text-foreground/80">Thank you for reaching out. I'll get back to you soon! 😎</p>
-            </div>
-            <Button
-              onClick={() => window.location.reload()}
-              className="mt-6 rounded-xl bg-primary px-8 py-3 text-primary-foreground transition-all duration-300 hover:bg-primary/90"
-            >
-              <Send className="mr-2 h-4 w-4" />
-              Send Another Message
-            </Button>
-          </CardContent>
-        </Card>
-      </section>
-    )
-  }
-
+export default function ContactSection() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="min-h-screen bg-background px-6 py-16">
+    <section id="contact" aria-labelledby="contact-title" className="bg-background px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        {/* Header */}
         <div className="mb-12 text-center">
           <h2 id="contact-title" className="mb-4 text-4xl font-bold text-foreground md:text-5xl">
-            Get In Touch
+            {contact.title}
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Let's start a conversation and build something amazing together
-          </p>
+          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">{contact.subtitle}</p>
         </div>
 
-        <div className="grid items-start gap-12 lg:grid-cols-2">
-          {/* Contact Form */}
-          <Card className="border border-border bg-card/50 shadow-xl transition-all duration-300 hover:border-primary/50">
-            <CardHeader className="pb-6 text-center">
-              <CardTitle className="text-2xl font-bold text-foreground">Send a Message</CardTitle>
-              <p className="text-muted-foreground">Fill out the form below and I'll get back to you</p>
-            </CardHeader>
+        <div className="grid items-start gap-8 lg:grid-cols-[1.6fr_1fr]">
+          <div className="rounded-2xl border border-border bg-card/50 p-6 shadow-xl sm:p-8">
+            <h3 className="mb-6 text-2xl font-bold text-foreground">Project brief</h3>
+            <ProjectBriefForm />
+          </div>
 
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Name Field */}
-                <div className="space-y-2">
-                  <label htmlFor="name" className="flex items-center text-sm font-medium text-foreground/80">
-                    <User className="mr-2 h-4 w-4 text-brand" />
-                    Name
-                  </label>
-                  <Input
-                    id="name"
-                    type="text"
-                    name="name"
-                    className="rounded-lg border-border bg-muted/50 text-foreground focus:border-primary focus:ring-primary/20"
-                    required
-                    placeholder="Your name"
-                  />
-                </div>
-
-                {/* Email Field */}
-                <div className="space-y-2">
-                  <label htmlFor="email" className="flex items-center text-sm font-medium text-foreground/80">
-                    <Mail className="mr-2 h-4 w-4 text-brand" />
-                    Email Address
-                  </label>
-                  <Input
-                    id="email"
-                    type="email"
-                    name="email"
-                    className="rounded-lg border-border bg-muted/50 text-foreground focus:border-primary focus:ring-primary/20"
-                    required
-                    placeholder="your.email@example.com"
-                  />
-                  <ValidationError
-                    prefix="Email"
-                    field="email"
-                    errors={state.errors}
-                    className="text-sm text-red-400"
-                  />
-                </div>
-
-                {/* Message Field */}
-                <div className="space-y-2">
-                  <label htmlFor="message" className="flex items-center text-sm font-medium text-foreground/80">
-                    <MessageSquare className="mr-2 h-4 w-4 text-brand" />
-                    Message
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    className="min-h-[120px] resize-none rounded-lg border-border bg-muted/50 text-foreground focus:border-primary focus:ring-primary/20"
-                    required
-                    placeholder="Your message here..."
-                  />
-                  <ValidationError
-                    prefix="Message"
-                    field="message"
-                    errors={state.errors}
-                    className="text-sm text-red-400"
-                  />
-                </div>
-
-                {/* Submit Button */}
-                <Button
-                  type="submit"
-                  disabled={state.submitting}
-                  className="w-full rounded-lg bg-primary py-3 text-lg font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary/90"
-                >
-                  {state.submitting ? (
-                    <>
-                      <div className="mr-2 h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="mr-2 h-5 w-5" />
-                      Send Message
-                    </>
-                  )}
+          <aside className="space-y-6">
+            {site.bookingUrl && (
+              <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6">
+                <h3 className="mb-2 text-lg font-bold text-foreground">Prefer to talk?</h3>
+                <p className="mb-4 text-sm text-muted-foreground">
+                  Book a free 15-minute call to discuss your project.
+                </p>
+                <Button asChild className="w-full rounded-full">
+                  <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-track="cta_book_call">
+                    <CalendarDays aria-hidden="true" />
+                    Book a call
+                  </a>
                 </Button>
-              </form>
-            </CardContent>
-          </Card>
+              </div>
+            )}
 
-          {/* Social Links & Info */}
-          <div className="space-y-2">
-            {/* Contact Info */}
-            <Card className="border border-border bg-card/50 shadow-xl transition-all duration-300 hover:border-primary/50">
-              <CardHeader>
-                <CardTitle className="text-2xl font-bold text-foreground">Let's Connect</CardTitle>
-                <p className="text-muted-foreground">Find me on these platforms</p>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                  {socials.map((social) => {
-                    const Icon = icons[social.icon]
-                    return (
+            <div className="rounded-2xl border border-border bg-card/50 p-6">
+              <h3 className="mb-4 text-lg font-bold text-foreground">Quick info</h3>
+              <ul className="space-y-3 text-foreground/80">
+                <li className="flex items-center gap-3">
+                  <Mail className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="break-all underline-offset-4 hover:text-brand hover:underline"
+                  >
+                    {site.email}
+                  </a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Clock className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  {site.responseTime}
+                </li>
+                <li className="flex items-center gap-3">
+                  <MapPin className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  {site.location}
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-border bg-card/50 p-6">
+              <h3 className="mb-4 text-lg font-bold text-foreground">Find me online</h3>
+              <ul className="grid grid-cols-3 gap-3">
+                {socials.map((social) => {
+                  const Icon = icons[social.icon]
+                  return (
+                    <li key={social.name}>
                       <a
-                        key={social.name}
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`flex flex-col items-center rounded-lg border border-border bg-muted/30 p-4 transition-all duration-300 ${socialStyles[social.name] ?? ""} hover:scale-105 hover:border-foreground/30`}
+                        className={`flex flex-col items-center rounded-lg border border-border bg-muted/30 p-3 text-foreground/80 transition-colors ${socialStyles[social.name] ?? ""}`}
                       >
-                        <Icon className="mb-2 h-6 w-6" aria-hidden="true" />
-                        <span className="text-sm font-medium">{social.name}</span>
+                        <Icon className="mb-1 h-5 w-5" aria-hidden="true" />
+                        <span className="text-xs font-medium">{social.name}</span>
                       </a>
-                    )
-                  })}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Additional Info */}
-            <Card className="border border-border bg-card/50 shadow-xl transition-all duration-300 hover:border-primary/50">
-              <CardContent className="p-6">
-                <h3 className="mb-4 text-xl font-bold text-foreground">Quick Info</h3>
-                <div className="space-y-3 text-foreground/80">
-                  <div className="flex items-center">
-                    <Mail className="mr-3 h-4 w-4 text-brand" />
-                    <a href={`mailto:${site.email}`} className="underline-offset-4 hover:text-brand/80 hover:underline">
-                      {site.email}
-                    </a>
-                  </div>
-                  <div className="flex items-center">
-                    <MessageSquare className="mr-3 h-4 w-4 text-brand" />
-                    <span>Available for freelance work</span>
-                  </div>
-                  <div className="flex items-center">
-                    <User className="mr-3 h-4 w-4 text-brand" />
-                    <span>{site.responseTime}</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
   )
 }
-
-export default ContactPage

@@ -2,24 +2,25 @@ import type { Specialization, Stat } from "@/lib/types"
 
 /**
  * About section copy.
- * In `paragraphs` and `lookingFor`, wrap text in **double asterisks** to highlight it.
+ * In `paragraphs`, wrap text in **double asterisks** to highlight it.
  */
 export const about = {
   heading: "Full-Stack Developer",
-  headingAccent: "Seeking New Opportunities",
-  subtitle: "Passionate developer ready to bring your ideas to life",
+  headingAccent: "for Your Next Project",
+  subtitle: "A developer who thinks about your business, not just the code",
   paragraphs: [
-    "Hi, I'm **Vikram Singh**, a dedicated web developer with **2+ years of hands-on experience** building modern, scalable web applications. I'm currently **actively seeking new opportunities** to contribute to innovative projects and grow with a dynamic team.",
-    "I specialize in creating **responsive, user-focused solutions** using React, Next.js, and TypeScript. With a background in Commerce, I bring a unique business perspective to technical challenges, ensuring solutions that are both technically sound and commercially viable.",
-    "Having completed **30+ projects** ranging from e-commerce platforms to productivity tools, I'm passionate about **clean code, user experience**, and delivering results that exceed expectations. I'm eager to bring my skills to a team that values innovation and quality.",
+    "Hi, I'm **Vikram Singh**, a freelance web developer with **2+ years of hands-on experience** building modern, scalable web applications and AI-powered tools for clients around the world.",
+    "I specialize in **responsive, user-focused solutions** using React, Next.js, and TypeScript. With a background in Commerce, I bring a business perspective to every project, so what I build is both technically sound and commercially useful.",
+    "Having completed **30+ projects** ranging from e-commerce platforms to AI agents, I care about **clean code, great user experience** and clear communication from the first call to launch day.",
   ],
-  lookingFor: [
-    "Full-time Frontend/Full-Stack Developer positions",
-    "Remote or hybrid work opportunities",
-    "Collaborative teams focused on modern web technologies",
-    "Projects involving React, Next.js, and TypeScript",
+  /** Shown in the "Working with me" box. */
+  workingWithMe: [
+    "Clear fixed-price proposals before work starts",
+    "Regular progress updates and a live preview link",
+    "Clean, documented code that you fully own",
+    "Support after launch",
   ],
-  highlights: ["Available immediately", "Open to full-time & freelance"],
+  highlights: ["Available for new projects", "Freelance & long-term collaborations"],
   credentials: [
     { title: "Bachelor of Commerce", detail: "University of Sindh" },
     { title: "Web Development", detail: "Self-taught & Certified" },

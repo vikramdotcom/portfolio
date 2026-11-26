@@ -47,7 +47,7 @@ export function MobileCta() {
       aria-hidden={!show}
     >
       <Button asChild className="h-11 w-full rounded-full text-base" tabIndex={show ? 0 : -1}>
-        <a href="#contact" tabIndex={show ? 0 : -1}>
+        <a href="#contact" tabIndex={show ? 0 : -1} data-track="cta_start_project" data-track-label="mobile-bar">
           Start a Project
           <ArrowRight aria-hidden="true" />
         </a>

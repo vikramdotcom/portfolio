@@ -1,23 +1,35 @@
-import { Metadata } from "next"
-import ProjectsSection from "@/components/sections/projects"
+import type { Metadata } from "next"
+import { Code2 } from "lucide-react"
+import { projects } from "@/content/projects"
+import { site } from "@/content/site"
+import { SectionHeading } from "@/components/shared/section-heading"
+import { ProjectsExplorer } from "@/components/sections/projects-explorer"
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Explore my portfolio of web development projects including e-commerce platforms, AI applications, and full-stack web apps built with Next.js, React, TypeScript, and Python.",
+    "Web development and AI projects by Vikram Singh: e-commerce platforms, web apps, websites and AI agents built with Next.js, React, TypeScript and Python.",
+  alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Projects | Vikram Singh",
-    description:
-      "Explore my portfolio of web development projects including e-commerce platforms, AI applications, and full-stack web apps.",
-    url: "https://vikrambuilds.site/projects",
+    title: `Projects | ${site.name}`,
+    description: "E-commerce platforms, web apps, websites and AI agents.",
+    url: "/projects",
     type: "website",
   },
 }
 
-export default function Projects() {
+export default function ProjectsPage() {
   return (
-    <div className="pt-16">
-      <ProjectsSection />
-    </div>
+    <section aria-labelledby="all-projects-title" className="bg-background px-4 pb-20 pt-28 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          id="all-projects-title"
+          title="All Projects"
+          icon={Code2}
+          description="Filter by type, or open a project to see the details."
+        />
+        <ProjectsExplorer projects={projects} />
+      </div>
+    </section>
   )
 }

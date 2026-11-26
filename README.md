@@ -54,7 +54,7 @@ If you like this portfolio, please give it a ⭐
 | Styling | Tailwind CSS 3, `tailwindcss-animate`, shadcn/ui | Design tokens via CSS variables, light/dark theme |
 | Animation | Framer Motion 12 | `prefers-reduced-motion` support, shared motion presets |
 | Icons | lucide-react, react-icons, @radix-ui/react-icons | Consolidate on **lucide-react** only |
-| Forms | Formspree (`@formspree/react`) | `react-hook-form` + `zod` validation, project-brief form |
+| Forms | Formspree (`@formspree/react`) | Formspree via `fetch` + `react-hook-form` validation, project-brief form |
 | AI | — | `@anthropic-ai/sdk` (Claude) behind a streaming Route Handler |
 | Analytics | `@vercel/analytics` | Custom events (CTA clicks, chat opened, lead submitted) |
 | Hosting | Vercel | Same; rate limiting via Upstash Redis (optional) |
@@ -520,7 +520,11 @@ Add these to Vercel → Project → Settings → Environment Variables for produ
 | Edit About text, stats or expertise | `content/about.ts` (wrap words in `**…**` to highlight them) |
 | Add a skill | `content/skills.ts` (icon must exist in `lib/icons.ts`) |
 | Add a job or qualification | `content/experience.ts` |
-| Change prices or packages | `content/packages.ts` and `startingPrice` in `content/services.ts` |
+| Change services, prices, packages or process steps | `content/services.ts` (leave `price` / `startingPrice` out to show "Custom quote") |
+| Change budget / timeline options in the contact form | `content/contact.ts` |
+| Add a "Book a call" button | `bookingUrl` in `content/site.ts` |
+| Hide testimonials or pricing | `sections` in `content/site.ts` |
+| Add a case study to a project | `caseStudy` field on the project in `content/projects.ts` |
 | Add a testimonial | `content/testimonials.ts` |
 | Add an FAQ | `content/faq.ts` (the chatbot and the FAQ section both pick it up) |
 | Update socials / email / booking link | `content/site.ts` |
@@ -559,10 +563,12 @@ Each phase is one or more small PRs and leaves the site deployable.
 - [x] Active-section navbar, sticky mobile CTA, skip link, reduced-motion support
 
 ### Phase 4 — Freelance sections
-- [ ] Services, Process, Pricing, FAQ sections
-- [ ] Projects filters + `/projects/[slug]` case-study pages with `generateMetadata`
-- [ ] Project-brief contact form (react-hook-form + zod) and booking link
-- [ ] Analytics events
+- [x] Services, Process, Pricing, FAQ sections (FAQ uses native `<details>`, no JS)
+- [x] Projects filters + `/projects/[slug]` case-study pages with `generateMetadata` and static generation
+- [x] Project-brief contact form (react-hook-form with built-in validation rules, honeypot) and optional booking link
+- [x] Analytics events (`data-track` attributes + `lib/analytics.ts`)
+- [x] About copy rewritten for freelance clients
+- [ ] **Fill in real prices, terms and booking link** (search the code for `TODO(vikram)`)
 
 ### Phase 5 — AI chatbot
 - [ ] `lib/chat/system-prompt.ts` built from content

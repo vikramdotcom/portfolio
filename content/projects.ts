@@ -11,7 +11,8 @@ export const projects: Project[] = [
     description:
       "A modern e-commerce platform built with Next.js and TypeScript, featuring user authentication, product management, shopping cart, and complete checkout system with responsive design.",
     image: "/images/ecom.jpg",
-    category: "Full-Stack",
+    category: "E-commerce",
+    featured: true,
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
     links: {
       github: "https://github.com/vikramdotcom/Quater02_Full-Stack_Marketplace_Hackathon",
@@ -25,7 +26,8 @@ export const projects: Project[] = [
     description:
       "A dynamic online T-shirt store where users can browse, customize, and purchase unique T-shirt designs. Built with modern web technologies, the platform features a responsive interface, seamless shopping experience, and easy product management.",
     image: "/images/yugen.png",
-    category: "Web App",
+    category: "E-commerce",
+    featured: true,
     tech: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
     links: {
       github: "https://github.com/vikramdotcom/live-tshirts-store",
@@ -39,7 +41,8 @@ export const projects: Project[] = [
     description:
       "An advanced agent application that integrates with OpenAI's API to provide intelligent responses and actions. Built with Python and Chainlit, featuring user authentication for secure access.",
     image: "/images/age.webp",
-    category: "Productivity",
+    category: "AI Agent",
+    featured: true,
     tech: ["Python", "Openai api", "chainlit", "Authentication"],
     links: { github: "https://github.com/vikramdotcom/Advance_Agent" },
     date: "January 2025",
@@ -50,7 +53,7 @@ export const projects: Project[] = [
     description:
       "A responsive web app that allows users to search for anime titles in real time, view detailed information, and discover trending shows. Built with Python and Streamlit for a fast, interactive experience.",
     image: "/images/anim.png",
-    category: "Interactive",
+    category: "Web App",
     tech: ["Streamlit", "Python"],
     links: {
       github: "https://github.com/vikramdotcom/Anime_Explorer_Streamlit",
@@ -64,7 +67,8 @@ export const projects: Project[] = [
     description:
       "A modern real estate website showcasing properties with search filters, property details, and user-friendly navigation. Built with semantic HTML, CSS, and vanilla JavaScript for a lightweight, fast experience.",
     image: "/images/apk.png",
-    category: "Productivity",
+    category: "Website",
+    featured: true,
     tech: ["HTML", "CSS", "JavaScript"],
     links: {
       github: "https://github.com/vikramdotcom/apna-ghar-karachi",
@@ -78,7 +82,7 @@ export const projects: Project[] = [
     description:
       "A comprehensive book store app with user authentication, book reviews, wishlist functionality, and order tracking. Features a clean interface for browsing and purchasing books.",
     image: "/images/bs.png",
-    category: "CRUD App",
+    category: "Web App",
     tech: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
     links: {
       github: "https://github.com/vikramdotcom/Assignment_Books_Store_Crud_Operations",
