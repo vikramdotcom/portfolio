@@ -1,4 +1,5 @@
 import { site } from "@/content/site"
+import { FaqStructuredData, ProfessionalServiceStructuredData } from "@/components/seo/structured-data"
 import HeroSection from "@/components/sections/hero"
 import ServicesSection from "@/components/sections/services"
 import ProcessSection from "@/components/sections/process"
@@ -20,6 +21,8 @@ import ContactSection from "@/components/sections/contact"
 export default function HomePage() {
   return (
     <>
+      <ProfessionalServiceStructuredData />
+      <FaqStructuredData />
       <HeroSection />
       <ServicesSection />
       <ProcessSection />

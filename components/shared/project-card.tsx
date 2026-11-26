@@ -5,7 +5,14 @@ import type { Project } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 
 /** Project summary card used on the home page and the /projects page. */
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  headingLevel: Heading = "h3",
+}: {
+  project: Project
+  /** "h2" when the card sits directly under the page's h1 (the /projects page). */
+  headingLevel?: "h2" | "h3"
+}) {
   const detailsHref = `/projects/${project.slug}`
 
   return (
@@ -25,7 +32,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-2 flex items-start justify-between gap-4">
-          <h3 className="text-xl font-bold text-foreground">
+          <Heading className="text-xl font-bold text-foreground">
             <Link
               href={detailsHref}
               className="hover:text-brand"
@@ -34,7 +41,7 @@ export function ProjectCard({ project }: { project: Project }) {
             >
               {project.title}
             </Link>
-          </h3>
+          </Heading>
           <span className="flex shrink-0 items-center text-sm text-muted-foreground">
             <Calendar className="mr-1 h-4 w-4" aria-hidden="true" />
             {project.date}

@@ -52,7 +52,7 @@ If you like this portfolio, please give it a ⭐
 |---|---|---|
 | Framework | Next.js 15 (App Router), React 18, TypeScript | Server Components by default, Route Handlers for APIs |
 | Styling | Tailwind CSS 3, `tailwindcss-animate`, shadcn/ui | Design tokens via CSS variables, light/dark theme |
-| Animation | Framer Motion 12 | `prefers-reduced-motion` support, shared motion presets |
+| Animation | Framer Motion 12 | Replaced by CSS animations + a small `<Reveal>` (IntersectionObserver); `prefers-reduced-motion` respected |
 | Icons | lucide-react, react-icons, @radix-ui/react-icons | Consolidate on **lucide-react** only |
 | Forms | Formspree (`@formspree/react`) | Formspree via `fetch` + `react-hook-form` validation, project-brief form |
 | AI | — | `@anthropic-ai/sdk` (Claude) behind a streaming Route Handler |
@@ -128,7 +128,6 @@ my-portfolio/
 │   ├── utils.ts                   # cn() and small helpers
 │   ├── types.ts                   # Shared content types (Project, Service, …)
 │   ├── icons.ts                   # Icon registry: content refers to icons by name
-│   ├── motion.ts                  # Shared Framer Motion variants
 │   ├── chat/
 │   │   ├── system-prompt.ts       # Builds the assistant prompt from /content
 │   │   ├── actions.ts             # Parses [[action]] tags against an allowlist
@@ -282,10 +281,10 @@ Components use `bg-background`, `text-muted-foreground`, `border-border`, `bg-pr
 - Sections: `py-20 md:py-28`, container `max-w-6xl px-4 sm:px-6`.
 - A shared `<SectionHeading eyebrow title description />` replaces the repeated header markup in every section.
 
-### Motion (`lib/motion.ts`)
-- One set of variants (`fadeUp`, `stagger`) reused everywhere; durations 0.3–0.6s.
-- `<Reveal>` client wrapper animates children on scroll **once**.
-- Respect `useReducedMotion()` — no infinite loops or parallax when the user asks for less motion.
+### Motion
+- No animation library: CSS transitions/keyframes (`tailwindcss-animate`, `tailwind.config.ts`) with durations 0.3–0.7s.
+- `<Reveal>` (`components/shared/reveal.tsx`) fades content in on scroll **once**, using IntersectionObserver and `[data-reveal]` styles in `globals.css`.
+- Use `motion-safe:` / `motion-reduce:` variants so nothing loops or slides when the visitor asks for less motion.
 
 ### States
 Every interactive element has hover, focus-visible (ring), active and disabled states. Forms show inline validation, a loading spinner on submit, and a clear success message with next steps ("I'll reply within 24 hours").
@@ -536,7 +535,7 @@ Add these to Vercel → Project → Settings → Environment Variables for produ
 | Update socials / email / booking link | `content/site.ts` |
 | Replace the CV | `public/images/resume.pdf` |
 | Change brand color | `--primary` and `--brand` (text purple) in `app/globals.css`, for both `:root` (light) and `.dark` |
-| Change hero headline / rotating titles | `content/site.ts` → `hero` |
+| Change hero headline / rotating titles | `content/site.ts` → `hero` (then update the share image: see `scripts/og-image.html`) |
 | Change trust-strip numbers under the hero | `content/about.ts` → `stats` (`hero: true`) |
 
 No component code needs to change for any of the above.
@@ -586,9 +585,14 @@ Each phase is one or more small PRs and leaves the site deployable.
 - [ ] Production rate limiting with Upstash Redis (in-memory limiter is per server instance)
 
 ### Phase 6 — Polish & launch
-- [ ] JSON-LD for services, FAQ, case studies; OG image
-- [ ] Lighthouse ≥ 95 everywhere; axe: zero serious issues
-- [ ] Cross-browser/device QA; deploy; submit sitemap in Search Console
+- [x] JSON-LD for the freelance business (`ProfessionalService`), FAQ and each case study
+- [x] Share image `app/opengraph-image.png` (template: `scripts/og-image.html`), theme-color per theme
+- [x] axe-core (WCAG 2.2 AA + best practices), light and dark: **0 issues** on `/`, `/projects`, a case study
+- [x] Removed Framer Motion (CSS + IntersectionObserver instead): home page JS 177 kB → 140 kB
+- [x] Lighthouse (local `next start`): desktop 99–100 / 100 / 96 / 100; mobile 86–89 / 100 / 96 / 100. The 96 is the Vercel Analytics script 404 that only happens off Vercel
+- [ ] Re-run Lighthouse on the deployed site (mobile target ≥ 90)
+- [ ] Test in Safari and Firefox (only Chromium/Edge was tested)
+- [ ] Deploy, then submit `https://vikrambuilds.site/sitemap.xml` in Google Search Console
 
 ---
 

@@ -13,6 +13,19 @@ html {
   }
 }
 
+/* Scroll-reveal used by <Reveal>. Content is only hidden for visitors who allow motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.6s ease-out,
+      translate 0.6s ease-out;
+  }
+  [data-reveal="pending"] {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
 @layer base {
   /*
    * Design tokens (HSL channels). Components use semantic classes such as

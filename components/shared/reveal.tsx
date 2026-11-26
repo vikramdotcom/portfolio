@@ -1,8 +1,6 @@
 "use client"
 
-import { motion, useReducedMotion } from "framer-motion"
-import type { ReactNode } from "react"
-import { fadeUp } from "@/lib/motion"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 
 interface RevealProps {
   children: ReactNode
@@ -13,24 +11,38 @@ interface RevealProps {
 
 /**
  * Fades children up the first time they scroll into view.
- * Lets sections stay Server Components while still animating.
- * Renders statically when the user prefers reduced motion.
+ * Uses IntersectionObserver + CSS (see `[data-reveal]` in globals.css) instead of an animation library,
+ * so sections stay Server Components and the page ships less JavaScript.
+ * The CSS only hides content for visitors who allow motion, and <noscript> styles keep it visible without JS.
  */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const reduceMotion = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(false)
 
-  if (reduceMotion) return <div className={className}>{children}</div>
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: "0px 0px -80px 0px" },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <motion.div
+    <div
+      ref={ref}
+      data-reveal={shown ? "shown" : "pending"}
+      style={delay ? { transitionDelay: `${delay}s` } : undefined}
       className={className}
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ delay }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }

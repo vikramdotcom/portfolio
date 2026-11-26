@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import Navbar from "@/components/layout/navbar"
 import Footer from "@/components/layout/footer"
@@ -17,6 +17,14 @@ const poppins = Poppins({
   style: ["normal", "italic"], // Optional styles
   display: "swap",
 })
+
+/** Browser UI color (address bar on mobile) for each theme. */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#18181b" },
+  ],
+}
 
 export const metadata: Metadata = {
   title: {
@@ -62,21 +70,14 @@ export const metadata: Metadata = {
     siteName: `${site.name} Portfolio`,
     title: `${site.name} | ${site.role}`,
     description: site.description,
-    images: [
-      {
-        url: site.image,
-        width: 1200,
-        height: 630,
-        alt: `${site.name} - ${site.role}`,
-      },
-    ],
+    // Image: app/opengraph-image.tsx (generated share card)
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} | ${site.role}`,
     description: site.description,
     creator: site.twitterHandle,
-    images: [site.image],
+    // Image: app/twitter-image.tsx
   },
   icons: {
     icon: "/images/po.jpg",
@@ -104,6 +105,10 @@ export default function RootLayout({
     // next-themes sets the theme class on <html> before hydration.
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Without JavaScript, scroll-reveal content must still be visible. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;translate:none!important}`}</style>
+        </noscript>
         <PersonStructuredData />
         <WebsiteStructuredData />
       </head>

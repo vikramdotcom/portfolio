@@ -1,15 +1,15 @@
-import { MetadataRoute } from "next"
+import type { MetadataRoute } from "next"
+import { site } from "@/content/site"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Vikram Singh - Full-Stack Developer Portfolio",
-    short_name: "Vikram Singh",
-    description:
-      "Professional Full-Stack Developer and AI Specialist specializing in Next.js, React, TypeScript, and Agentic AI",
+    name: `${site.name} – ${site.role}`,
+    short_name: site.name,
+    description: site.description,
     start_url: "/",
     display: "standalone",
     background_color: "#18181b",
-    theme_color: "#8B5CF6",
+    theme_color: "#9333ea",
     icons: [
       {
         src: "/images/po.jpg",

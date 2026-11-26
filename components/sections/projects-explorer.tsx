@@ -32,7 +32,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
                   : "border-border bg-card/50 text-foreground/80 hover:border-primary/50 hover:text-foreground",
               )}
             >
-              {category} <span className="opacity-70">({count})</span>
+              {category} <span className={active ? undefined : "text-muted-foreground"}>({count})</span>
             </button>
           )
         })}
@@ -45,7 +45,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
       <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
         {visible.map((project) => (
           <li key={project.slug}>
-            <ProjectCard project={project} />
+            <ProjectCard project={project} headingLevel="h2" />
           </li>
         ))}
       </ul>

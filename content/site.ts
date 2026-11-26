@@ -10,7 +10,7 @@ export const site = {
   role: "Full-Stack Developer & AI Specialist",
   description:
     "Professional Full-Stack Developer and AI Specialist specializing in Next.js, React, TypeScript, and Agentic AI. Available for hire.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vikrambuilds.site",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://vikrambuilds.site",
   email: "vikram.dev.co@gmail.com",
   location: "Pakistan (Open to Remote)",
   resume: "/images/resume.pdf",

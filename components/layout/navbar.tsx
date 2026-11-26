@@ -9,8 +9,6 @@ import { useActiveSection } from "@/hooks/use-active-section"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 
-const sectionIds = navItems.map((item) => item.href.slice(1))
-
 /**
  * Anchor clicks scroll natively: `scroll-behavior` and `scroll-padding-top` in globals.css
  * handle smoothness and the fixed-navbar offset (and respect reduced motion).
@@ -25,7 +23,7 @@ function goToSection(e: MouseEvent<HTMLAnchorElement>, href: string) {
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const active = useActiveSection(sectionIds)
+  const active = useActiveSection()
 
   // Close the mobile menu with Escape.
   useEffect(() => {

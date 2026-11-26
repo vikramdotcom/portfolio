@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useReducedMotion } from "framer-motion"
 
 interface RotatingTextProps {
   items: readonly string[]
@@ -16,13 +15,12 @@ interface RotatingTextProps {
  */
 export function RotatingText({ items, interval = 3000, className }: RotatingTextProps) {
   const [index, setIndex] = useState(0)
-  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    if (reduceMotion || items.length < 2) return
+    if (items.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const id = setInterval(() => setIndex((i) => (i + 1) % items.length), interval)
     return () => clearInterval(id)
-  }, [reduceMotion, items.length, interval])
+  }, [items.length, interval])
 
   return (
     <span className={className}>

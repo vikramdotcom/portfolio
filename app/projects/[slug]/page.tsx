@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, CheckCircle, ExternalLink, Github } from "lucide
 import { projects } from "@/content/projects"
 import { site } from "@/content/site"
 import { Button } from "@/components/ui/button"
+import { ProjectStructuredData } from "@/components/seo/structured-data"
 
 type Params = Promise<{ slug: string }>
 
@@ -51,6 +52,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   return (
     <article className="bg-background px-4 pb-20 pt-28 sm:px-6">
+      <ProjectStructuredData project={project} />
       <div className="mx-auto max-w-4xl">
         <Link
           href="/projects"

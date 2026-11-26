@@ -24,6 +24,7 @@ export default function ProjectsPage() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           id="all-projects-title"
+          as="h1"
           title="All Projects"
           icon={Code2}
           description="Filter by type, or open a project to see the details."

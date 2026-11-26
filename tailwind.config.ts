@@ -45,10 +45,14 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-8px)" },
         },
+        marquee: {
+          to: { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         float: "float 4s ease-in-out infinite",
         "bounce-slow": "bounce-slow 3s ease-in-out infinite",
+        marquee: "marquee 40s linear infinite",
       },
     },
   },

@@ -31,7 +31,7 @@ export default function HeroSection() {
         <div className="order-2 space-y-8 text-center lg:order-1 lg:text-left">
           {site.availability.available && (
             <p
-              className={`${enter} inline-flex items-center rounded-full border border-green-600/30 bg-green-600/10 px-4 py-1.5 text-sm font-medium text-green-700 dark:text-green-300`}
+              className={`${enter} inline-flex items-center rounded-full border border-green-600/30 bg-green-600/10 px-4 py-1.5 text-sm font-medium text-green-800 dark:text-green-300`}
             >
               <span className="mr-2 h-2 w-2 rounded-full bg-green-500 motion-safe:animate-pulse" aria-hidden="true" />
               {site.availability.label}
@@ -117,7 +117,8 @@ export default function HeroSection() {
         </div>
 
         {/* Portrait */}
-        <div className={`${enter} relative order-1 mx-auto lg:order-2`}>
+        {/* No entrance animation here: on phones this image is the largest element (LCP). */}
+        <div className="relative order-1 mx-auto lg:order-2">
           <div className="relative h-48 w-48 sm:h-72 sm:w-72 lg:h-[420px] lg:w-[420px]">
             <div
               className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 to-purple-800/20 blur-2xl"
