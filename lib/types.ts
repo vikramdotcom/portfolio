@@ -71,6 +71,8 @@ export interface Stat {
   value: string
   icon: IconName
   color: string
+  /** Also shown in the hero trust strip. */
+  hero?: boolean
 }
 
 export interface Specialization {

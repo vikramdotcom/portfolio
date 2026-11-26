@@ -20,10 +20,15 @@ export const site = {
     available: true,
     label: "Available for hire",
   },
-  /** Rotating titles in the hero. */
-  heroRoles: ["Full-Stack Developer", "Frontend Specialist", "Agentic AI Developer", "Next.js Expert"],
-  heroIntro:
-    "As a professional web developer, I rely on top-notch tools like React, Next.js, and TypeScript to create stunning user experiences that captivate and engage.",
+  hero: {
+    /** Main headline: what you build and for whom. */
+    headline: "I build fast, modern websites & AI agents that grow your business.",
+    subheadline:
+      "Full-stack developer specializing in Next.js, React and TypeScript. From landing pages and online stores to custom AI assistants, I design, build and launch it for you.",
+    /** Rotating titles next to your name. */
+    roles: ["Full-Stack Developer", "Frontend Specialist", "Agentic AI Developer", "Next.js Expert"],
+    remoteNote: "Open to Remote Work",
+  },
   responseTime: "Response within 24 hours",
 } as const
 

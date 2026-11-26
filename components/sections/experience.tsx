@@ -6,7 +6,7 @@ import { TimelineCard } from "@/components/shared/timeline-card"
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="bg-zinc-900 px-6 py-16">
+    <section id="experience" aria-labelledby="experience-title" className="bg-background px-6 py-16">
       <div className="mx-auto max-w-4xl">
         <SectionHeading id="experience-title" title="Work Experience" icon={Briefcase} />
 
@@ -20,8 +20,8 @@ export default function ExperienceSection() {
                 connector={index !== experience.length - 1}
                 header={
                   <>
-                    <h3 className="mb-1 text-xl font-semibold text-white md:text-2xl">{job.title}</h3>
-                    <div className="mb-2 flex items-center text-purple-300">
+                    <h3 className="mb-1 text-xl font-semibold text-foreground md:text-2xl">{job.title}</h3>
+                    <div className="mb-2 flex items-center text-brand">
                       <span className="font-medium">{job.company}</span>
                       {job.website && (
                         <a
@@ -29,7 +29,7 @@ export default function ExperienceSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${job.company} website`}
-                          className="ml-2 transition-colors hover:text-purple-200"
+                          className="ml-2 transition-colors hover:text-brand/80"
                         >
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
                         </a>

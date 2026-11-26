@@ -32,10 +32,10 @@ export const about = {
 }
 
 export const stats: Stat[] = [
-  { icon: "Code2", label: "Projects Completed", value: "30+", color: "text-blue-400" },
-  { icon: "Star", label: "Followers on Socials", value: "30k+", color: "text-amber-400" },
-  { icon: "Users", label: "Happy Clients", value: "25+", color: "text-green-400" },
-  { icon: "Award", label: "Years Experience", value: "2+", color: "text-purple-400" },
+  { icon: "Code2", label: "Projects Completed", value: "30+", color: "text-blue-600 dark:text-blue-400", hero: true },
+  { icon: "Star", label: "Followers on Socials", value: "30k+", color: "text-amber-600 dark:text-amber-400" },
+  { icon: "Users", label: "Happy Clients", value: "25+", color: "text-green-600 dark:text-green-400", hero: true },
+  { icon: "Award", label: "Years Experience", value: "2+", color: "text-brand", hero: true },
 ]
 
 export const specializations: Specialization[] = [

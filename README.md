@@ -525,7 +525,9 @@ Add these to Vercel → Project → Settings → Environment Variables for produ
 | Add an FAQ | `content/faq.ts` (the chatbot and the FAQ section both pick it up) |
 | Update socials / email / booking link | `content/site.ts` |
 | Replace the CV | `public/images/resume.pdf` |
-| Change brand color | `--primary` in `app/globals.css` |
+| Change brand color | `--primary` and `--brand` (text purple) in `app/globals.css`, for both `:root` (light) and `.dark` |
+| Change hero headline / rotating titles | `content/site.ts` → `hero` |
+| Change trust-strip numbers under the hero | `content/about.ts` → `stats` (`hero: true`) |
 
 No component code needs to change for any of the above.
 
@@ -551,10 +553,10 @@ Each phase is one or more small PRs and leaves the site deployable.
 - [x] Prettier (`npm run format`) and skip-to-content link
 
 ### Phase 3 — Design system & UI/UX
-- [ ] Design tokens + light/dark theme toggle
-- [ ] `SectionHeading`, `ProjectCard`, `TestimonialCard`, shared motion presets
-- [ ] Rework Hero (offer-focused copy, primary CTA, trust strip)
-- [ ] Active-section navbar, sticky mobile CTA, skip link, reduced-motion support
+- [x] Design tokens (`app/globals.css`) + light/dark theme toggle (`next-themes`, dark by default)
+- [x] `SectionHeading`, `ProjectCard`, `TimelineCard`, `RotatingText`, shared motion presets
+- [x] Rework Hero (offer-focused copy from `content/site.ts`, primary CTA, trust strip from `content/about.ts`); now a Server Component with CSS-only entrance animation
+- [x] Active-section navbar, sticky mobile CTA, skip link, reduced-motion support
 
 ### Phase 4 — Freelance sections
 - [ ] Services, Process, Pricing, FAQ sections

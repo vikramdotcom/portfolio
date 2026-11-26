@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import "./globals.css"
 import Navbar from "@/components/layout/navbar"
 import Footer from "@/components/layout/footer"
+import { MobileCta } from "@/components/layout/mobile-cta"
+import { ThemeProvider } from "@/components/layout/theme-provider"
 import { site } from "@/content/site"
 import { Poppins } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
@@ -97,7 +99,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    // next-themes sets the theme class on <html> before hydration.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <PersonStructuredData />
         <WebsiteStructuredData />
@@ -105,13 +108,16 @@ export default function RootLayout({
       <body className={poppins.className}>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-purple-600 focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
         >
           Skip to content
         </a>
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
+        <ThemeProvider>
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+          <MobileCta />
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

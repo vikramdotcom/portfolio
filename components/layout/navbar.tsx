@@ -1,122 +1,141 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState, type MouseEvent } from "react"
 import { Menu, X } from "lucide-react"
 import { navItems, site } from "@/content/site"
 import { icons } from "@/lib/icons"
+import { cn } from "@/lib/utils"
+import { useActiveSection } from "@/hooks/use-active-section"
 import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "@/components/layout/theme-toggle"
 
-export function Navbar() {
+const sectionIds = navItems.map((item) => item.href.slice(1))
+
+/**
+ * Anchor clicks scroll natively: `scroll-behavior` and `scroll-padding-top` in globals.css
+ * handle smoothness and the fixed-navbar offset (and respect reduced motion).
+ * On pages without the section (e.g. /projects), go to that section on the home page.
+ */
+function goToSection(e: MouseEvent<HTMLAnchorElement>, href: string) {
+  if (!document.getElementById(href.slice(1))) {
+    e.preventDefault()
+    window.location.assign(`/${href}`)
+  }
+}
+
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const active = useActiveSection(sectionIds)
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen)
-  }
+  // Close the mobile menu with Escape.
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [isOpen])
 
-  const closeMenu = () => {
+  const handleNav = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     setIsOpen(false)
-  }
-
-  /**
-   * Anchor clicks scroll natively: `scroll-behavior` and `scroll-padding-top` in globals.css
-   * handle smoothness and the fixed-navbar offset (and respect reduced motion).
-   * On pages without the section (e.g. /projects), go to that section on the home page.
-   */
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    closeMenu()
-    if (!document.getElementById(href.slice(1))) {
-      e.preventDefault()
-      window.location.assign(`/${href}`)
-    }
+    goToSection(e, href)
   }
 
   return (
     <>
-      <nav className="fixed left-0 right-0 top-0 z-50 border-b border-zinc-800 bg-zinc-900/60 backdrop-blur-sm">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="flex h-16 items-center justify-between">
-            {/* Logo */}
-            <a
-              href="#home"
-              onClick={(e) => handleSmoothScroll(e, "#home")}
-              className="cursor-pointer text-xl font-bold"
-            >
-              <span className="bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">
-                {site.shortName}
-              </span>
-            </a>
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-border bg-background/70 backdrop-blur-md">
+        <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <a href="#home" onClick={(e) => handleNav(e, "#home")} className="text-xl font-bold">
+            <span className="bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">
+              {site.shortName}
+            </span>
+          </a>
 
-            {/* Desktop Navigation */}
-            <div className="hidden items-center space-x-1 md:flex">
-              {navItems.map((item) => {
-                const Icon = icons[item.icon]
-                return (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    onClick={(e) => handleSmoothScroll(e, item.href)}
-                    className="flex cursor-pointer items-center rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition-all duration-200 hover:bg-zinc-800 hover:text-white"
-                  >
-                    <Icon className="mr-2 h-4 w-4" aria-hidden="true" />
-                    {item.name}
-                  </a>
-                )
-              })}
-              <Button asChild size="sm" className="ml-4 bg-purple-600 text-white hover:bg-purple-700">
-                <a href="#contact" onClick={(e) => handleSmoothScroll(e, "#contact")}>
-                  Hire Me
+          {/* Desktop */}
+          <div className="hidden items-center gap-1 md:flex">
+            {navItems.map((item) => {
+              const Icon = icons[item.icon]
+              const isActive = active === item.href.slice(1)
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleNav(e, item.href)}
+                  aria-current={isActive ? "true" : undefined}
+                  className={cn(
+                    "flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200",
+                    isActive
+                      ? "bg-primary/10 text-brand"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  )}
+                >
+                  <Icon className="mr-2 h-4 w-4" aria-hidden="true" />
+                  {item.name}
                 </a>
-              </Button>
-            </div>
+              )
+            })}
+            <ThemeToggle />
+            <Button asChild size="sm" className="ml-2 rounded-full px-4">
+              <a href="#contact" onClick={(e) => handleNav(e, "#contact")}>
+                Start a Project
+              </a>
+            </Button>
+          </div>
 
-            {/* Mobile Menu Button */}
-            <button
+          {/* Mobile */}
+          <div className="flex items-center gap-1 md:hidden">
+            <ThemeToggle />
+            <Button
               type="button"
-              onClick={toggleMenu}
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsOpen((open) => !open)}
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
-              className="rounded-lg p-2 text-gray-300 transition-colors hover:bg-zinc-800 hover:text-white md:hidden"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground"
             >
-              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+              {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </Button>
           </div>
-        </div>
+        </nav>
 
-        {/* Mobile Menu */}
         {isOpen && (
-          <div id="mobile-menu" className="bg-zinc-900/98 border-t border-zinc-800 backdrop-blur-sm md:hidden">
-            <div className="space-y-2 px-6 py-4">
+          <div id="mobile-menu" className="border-t border-border bg-background/95 backdrop-blur-md md:hidden">
+            <div className="space-y-1 px-4 py-4">
               {navItems.map((item) => {
                 const Icon = icons[item.icon]
+                const isActive = active === item.href.slice(1)
                 return (
                   <a
-                    key={item.name}
+                    key={item.href}
                     href={item.href}
-                    onClick={(e) => handleSmoothScroll(e, item.href)}
-                    className="flex cursor-pointer items-center rounded-lg px-3 py-3 text-base font-medium text-gray-300 transition-all duration-200 hover:bg-zinc-800 hover:text-white"
+                    onClick={(e) => handleNav(e, item.href)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={cn(
+                      "flex min-h-11 items-center rounded-lg px-3 text-base font-medium transition-colors",
+                      isActive ? "bg-primary/10 text-brand" : "text-foreground/80 hover:bg-muted hover:text-foreground",
+                    )}
                   >
                     <Icon className="mr-3 h-5 w-5" aria-hidden="true" />
                     {item.name}
                   </a>
                 )
               })}
-              <div className="mt-4 border-t border-zinc-800 pt-4">
-                <Button asChild className="w-full bg-purple-600 text-white hover:bg-purple-700">
-                  <a href="#contact" onClick={(e) => handleSmoothScroll(e, "#contact")}>
-                    Hire Me
+              <div className="mt-3 border-t border-border pt-4">
+                <Button asChild className="h-11 w-full rounded-full">
+                  <a href="#contact" onClick={(e) => handleNav(e, "#contact")}>
+                    Start a Project
                   </a>
                 </Button>
               </div>
             </div>
           </div>
         )}
-      </nav>
+      </header>
 
-      {/* Mobile Menu Overlay */}
-      {isOpen && <div className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={closeMenu} />}
+      {isOpen && (
+        <div className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={() => setIsOpen(false)} aria-hidden="true" />
+      )}
     </>
   )
 }
-
-export default Navbar

@@ -6,7 +6,7 @@ import { TimelineCard } from "@/components/shared/timeline-card"
 
 export default function EducationSection() {
   return (
-    <section id="education" aria-labelledby="education-title" className="bg-zinc-900 px-6 py-16">
+    <section id="education" aria-labelledby="education-title" className="bg-background px-6 py-16">
       <div className="mx-auto max-w-4xl">
         <SectionHeading id="education-title" title="Education" icon={GraduationCap} />
 
@@ -25,13 +25,15 @@ export default function EducationSection() {
                   header={
                     <>
                       <div className="mb-2 flex items-center">
-                        <TypeIcon className="mr-2 h-5 w-5 text-purple-600" aria-hidden="true" />
-                        <span className="text-xs font-medium uppercase tracking-wider text-purple-300">
+                        <TypeIcon className="mr-2 h-5 w-5 text-primary" aria-hidden="true" />
+                        <span className="text-xs font-medium uppercase tracking-wider text-brand">
                           {isCert ? "Certification" : "Degree"}
                         </span>
                       </div>
-                      <h3 className="mb-2 text-xl font-semibold leading-tight text-white md:text-2xl">{item.title}</h3>
-                      <div className="mb-3 flex items-center text-purple-300">
+                      <h3 className="mb-2 text-xl font-semibold leading-tight text-foreground md:text-2xl">
+                        {item.title}
+                      </h3>
+                      <div className="mb-3 flex items-center text-brand">
                         <MapPin className="mr-2 h-4 w-4" aria-hidden="true" />
                         <span className="font-medium">{item.institution}</span>
                       </div>

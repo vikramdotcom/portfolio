@@ -10,7 +10,7 @@ export default function SkillsSection() {
   const coreSkills = skills.filter((skill) => skill.core)
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="bg-zinc-900 px-4 py-20">
+    <section id="skills" aria-labelledby="skills-title" className="bg-background px-4 py-20">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="skills-title"
@@ -24,7 +24,7 @@ export default function SkillsSection() {
               const Icon = icons[skill.icon]
               return (
                 <li key={skill.name}>
-                  <Card className="group relative h-full overflow-hidden border border-zinc-800 bg-zinc-800/50 backdrop-blur-sm transition-all duration-500 hover:-translate-y-3 hover:border-zinc-600 hover:bg-zinc-700/50 hover:shadow-2xl hover:shadow-blue-500/20">
+                  <Card className="group relative h-full overflow-hidden border border-border bg-card/50 backdrop-blur-sm transition-all duration-500 hover:-translate-y-3 hover:border-foreground/20 hover:bg-muted/50 hover:shadow-2xl hover:shadow-blue-500/20">
                     <CardContent className="p-8 text-center">
                       <div className="relative mb-4 flex justify-center">
                         <div
@@ -34,7 +34,7 @@ export default function SkillsSection() {
                           <Icon className="h-10 w-10" aria-hidden="true" />
                         </div>
                       </div>
-                      <h3 className="text-sm font-semibold text-zinc-300 transition-colors duration-300 group-hover:text-white">
+                      <h3 className="text-sm font-semibold text-foreground/80 transition-colors duration-300 group-hover:text-foreground">
                         {skill.name}
                       </h3>
                       <div className="mx-auto mt-2 h-0.5 w-0 bg-gradient-to-r from-blue-400 to-cyan-400 transition-all duration-500 group-hover:w-full" />
@@ -47,13 +47,18 @@ export default function SkillsSection() {
         </Reveal>
 
         <Reveal>
-          <Card className="relative overflow-hidden border border-zinc-800 bg-zinc-800/30 backdrop-blur-sm">
+          <Card className="relative overflow-hidden border border-border bg-card/30 backdrop-blur-sm">
             <CardHeader className="text-center">
-              <CardTitle className="flex items-center justify-center gap-2 text-2xl text-white">
-                <Cpu className="h-6 w-6 text-blue-400 motion-safe:animate-pulse" aria-hidden="true" />
+              <CardTitle className="flex items-center justify-center gap-2 text-2xl text-foreground">
+                <Cpu
+                  className="h-6 w-6 text-blue-600 motion-safe:animate-pulse dark:text-blue-400"
+                  aria-hidden="true"
+                />
                 Core Technologies
               </CardTitle>
-              <CardDescription className="text-zinc-400">The foundation of my development stack</CardDescription>
+              <CardDescription className="text-muted-foreground">
+                The foundation of my development stack
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <ul className="flex flex-wrap justify-center gap-4">
@@ -63,7 +68,7 @@ export default function SkillsSection() {
                     <li key={skill.name}>
                       <Badge
                         variant="secondary"
-                        className="cursor-default border border-zinc-600 bg-zinc-700/50 px-4 py-2 text-sm font-medium text-zinc-300 transition-all duration-300 hover:scale-110 hover:border-blue-400 hover:bg-blue-600 hover:text-white motion-safe:animate-bounce-slow"
+                        className="cursor-default border border-border bg-muted/50 px-4 py-2 text-sm font-medium text-foreground/80 transition-all duration-300 hover:scale-110 hover:border-blue-400 hover:bg-blue-600 hover:text-white motion-safe:animate-bounce-slow"
                         style={{ animationDelay: `${index * 0.2}s` }}
                       >
                         <Icon className={`mr-2 h-4 w-4 ${skill.color}`} aria-hidden="true" />

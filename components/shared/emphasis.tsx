@@ -4,7 +4,7 @@ import { Fragment } from "react"
  * Renders plain text where **double-asterisk** segments are highlighted.
  * Lets content files keep simple strings while still emphasizing key phrases.
  */
-export function Emphasis({ text, className = "font-medium text-purple-400" }: { text: string; className?: string }) {
+export function Emphasis({ text, className = "font-medium text-brand" }: { text: string; className?: string }) {
   const parts = text.split(/\*\*(.+?)\*\*/g)
   return (
     <>
