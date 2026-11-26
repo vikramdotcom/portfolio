@@ -79,9 +79,10 @@ export const metadata: Metadata = {
     apple: "/images/po.jpg",
   },
   metadataBase: new URL("https://vikrambuilds.site"),
-  verification: {
-    google: "your-google-verification-code",
-  },
+  // Set GOOGLE_SITE_VERIFICATION in the environment (Search Console → HTML tag method).
+  ...(process.env.GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  }),
   alternates: {
     canonical: "/",
   },

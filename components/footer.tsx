@@ -1,5 +1,3 @@
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa"
-
 const Footer = () => {
   return (
     <footer className="bg-zinc-900 text-white py-20 ">

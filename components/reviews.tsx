@@ -56,7 +56,7 @@ const ClientReviews = () => {
   // Duplicate reviews for seamless infinite scroll
   const duplicatedReviews = [...reviews, ...reviews]
 
-  const ProfileShape = ({ colorClass }: { colorClass: string }) => {
+  const ProfileShape = () => {
     return (
       <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-700 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg"></div>
     )
@@ -128,7 +128,7 @@ const ClientReviews = () => {
               {/* Profile and Name */}
               <div className="flex flex-col items-center mb-4">
                 <div className="mb-3 flex justify-center">
-                  <ProfileShape colorClass="" />
+                  <ProfileShape />
                 </div>
                 <div className="text-center">
                   <div className="flex items-center justify-center gap-2 mb-3">

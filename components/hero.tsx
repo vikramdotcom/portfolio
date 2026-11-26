@@ -4,12 +4,12 @@ import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Download, ArrowRight, Code2, Sparkles, MapPin, Github, Linkedin, Twitter, Facebook } from "lucide-react"
 import { useEffect, useState } from "react"
-import Link from "next/link"
 import Image from "next/image"
+
+const roles = ["Full-Stack Developer", "Frontend Specialist", "Agentic AI Developer", "Next.js Expert"]
 
 const HeroSection = () => {
   const [currentRole, setCurrentRole] = useState(0)
-  const roles = ["Full-Stack Developer", "Frontend Specialist", "Agentic AI Developer", "Next.js Expert"]
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -45,15 +45,12 @@ const HeroSection = () => {
     { name: "Twitter", icon: Twitter, href: "https://twitter.com/vikramdotdev", color: "hover:bg-blue-500" },
     { name: "GitHub", icon: Github, href: "https://github.com/vikramdotcom", color: "hover:bg-gray-700" },
     { name: "LinkedIn", icon: Linkedin, href: "https://linkedin.com/in/vikramdotcom", color: "hover:bg-blue-600" },
-    { name: "Facebook", icon: Facebook, href: "https://facebook.com/in/vikramdotcom", color: "hover:bg-blue-600" },
+    { name: "Facebook", icon: Facebook, href: "https://facebook.com/vikramdotcom", color: "hover:bg-blue-600" },
   ]
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-zinc-900 text-white px-4 sm:px-6 lg:px-8 pt-16">
       {/* Background Elements */}
       <div className="absolute inset-0 z-0">
-        {/* Animated Grid */}
-        <div className="absolute inset-0 bg-[url('/placeholder.svg?height=100&width=100')] bg-center opacity-10 [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"></div>
-
         {/* Floating Orbs */}
         <motion.div
           className="absolute top-1/4 left-1/4 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl"
@@ -130,7 +127,7 @@ const HeroSection = () => {
                 Follow me on your fav social media
               </h3>
               <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                {socialLinks.map((social, index) => {
+                {socialLinks.map((social) => {
                   const IconComponent = social.icon
                   return (
                     <motion.a
@@ -155,20 +152,24 @@ const HeroSection = () => {
               variants={itemVariants}
               className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
             >
-              <Link href="/images/resume.pdf" target="_blank" download className="w-full sm:w-auto">
-                <Button className="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-purple-600/25 group w-full sm:w-auto">
+              <Button
+                asChild
+                className="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-purple-600/25 group w-full sm:w-auto"
+              >
+                <a href="/images/resume.pdf" target="_blank" rel="noopener noreferrer" download>
                   <Download className="w-5 h-5 mr-2 group-hover:animate-bounce" />
                   Download CV
-                </Button>
-              </Link>
+                </a>
+              </Button>
               <Button
+                asChild
                 variant="outline"
                 className="border-2 border-purple-600 text-purple-400 hover:bg-purple-600 hover:text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 bg-transparent group w-full sm:w-auto"
               >
-                <Link href="/projects" className="flex items-center">
+                <a href="#projects">
                   View My Work
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Link>
+                </a>
               </Button>
             </motion.div>
           </motion.div>
@@ -225,8 +226,11 @@ const HeroSection = () => {
                 As a professional web developer, I rely on top-notch tools like React, Next.js, and TypeScript to create
                 stunning user experiences that captivate and engage.
               </p>
-              <Button className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 text-sm font-medium rounded-full transition-all duration-300">
-                Explore Services
+              <Button
+                asChild
+                className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 text-sm font-medium rounded-full transition-all duration-300"
+              >
+                <a href="#contact">Start a Project</a>
               </Button>
             </motion.div>
 

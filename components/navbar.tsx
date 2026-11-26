@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { Menu, X, Home, User, Briefcase, Mail, Code, Award } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -76,19 +75,20 @@ export function Navbar() {
                   </a>
                 )
               })}
-              <a
-                href="#contact"
-                onClick={(e) => handleSmoothScroll(e, '#contact')}
-              >
-                <Button size="sm" className="ml-4 bg-purple-600 hover:bg-purple-700 text-white">
+              <Button asChild size="sm" className="ml-4 bg-purple-600 hover:bg-purple-700 text-white">
+                <a href="#contact" onClick={(e) => handleSmoothScroll(e, '#contact')}>
                   Hire Me
-                </Button>
-              </a>
+                </a>
+              </Button>
             </div>
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               onClick={toggleMenu}
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
               className="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-zinc-800 transition-colors"
             >
               {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -98,7 +98,7 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden bg-zinc-900/98 backdrop-blur-sm border-t border-zinc-800">
+          <div id="mobile-menu" className="md:hidden bg-zinc-900/98 backdrop-blur-sm border-t border-zinc-800">
             <div className="px-6 py-4 space-y-2">
               {navItems.map((item) => {
                 const Icon = item.icon
@@ -115,15 +115,11 @@ export function Navbar() {
                 )
               })}
               <div className="pt-4 mt-4 border-t border-zinc-800">
-                <a
-                  href="#contact"
-                  onClick={(e) => handleSmoothScroll(e, '#contact')}
-                  className="block"
-                >
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                <Button asChild className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                  <a href="#contact" onClick={(e) => handleSmoothScroll(e, '#contact')}>
                     Hire Me
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               </div>
             </div>
           </div>

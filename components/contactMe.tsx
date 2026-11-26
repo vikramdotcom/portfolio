@@ -17,7 +17,6 @@ import {
   Facebook,
   Instagram,
 } from "lucide-react"
-import { useState, useEffect } from "react"
 
 const socialLinks = [
   {
@@ -64,13 +63,11 @@ const socialLinks = [
   },
 ]
 
-const ContactPage = () => {
-  const [state, handleSubmit] = useForm("xpwzljbl")
-  const [isVisible, setIsVisible] = useState(false)
+// Formspree form IDs are public (they ship to the browser), so a fallback is safe.
+const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "xpwzljbl"
 
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
+const ContactPage = () => {
+  const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID)
 
   if (state.succeeded) {
     return (

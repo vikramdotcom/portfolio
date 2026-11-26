@@ -4,6 +4,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem; /* height of the fixed navbar */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
