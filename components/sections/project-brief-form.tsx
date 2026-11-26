@@ -6,6 +6,7 @@ import { CheckCircle, Loader2, Send, X } from "lucide-react"
 import { contact } from "@/content/contact"
 import { services } from "@/content/services"
 import { track } from "@/lib/analytics"
+import { CHAT_PREFILL_KEY } from "@/lib/chat/protocol"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
@@ -83,6 +84,33 @@ export default function ProjectBriefForm() {
   } = useForm<Brief>({ defaultValues: { projectType: "", budget: "", timeline: "" } })
 
   const selectedPackage = watch("package")
+
+  // The AI assistant can hand over what the visitor told it (same page: event; other page: sessionStorage).
+  useEffect(() => {
+    const prefill = (text: string | null) => {
+      if (!text) return
+      setValue(
+        "message",
+        `From my chat with your assistant:
+
+${text}`,
+        { shouldValidate: false },
+      )
+      try {
+        sessionStorage.removeItem(CHAT_PREFILL_KEY)
+      } catch {
+        // ignore
+      }
+    }
+    try {
+      prefill(sessionStorage.getItem(CHAT_PREFILL_KEY))
+    } catch {
+      // ignore
+    }
+    const onPrefill = (e: Event) => prefill((e as CustomEvent<string>).detail)
+    window.addEventListener(CHAT_PREFILL_KEY, onPrefill)
+    return () => window.removeEventListener(CHAT_PREFILL_KEY, onPrefill)
+  }, [setValue])
 
   // "Get a quote" buttons in the Pricing section carry data-package; remember which one was clicked.
   useEffect(() => {

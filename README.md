@@ -108,7 +108,7 @@ my-portfolio/
 │   ├── seo/                       # JSON-LD structured data built from /content
 │   ├── sections/                  # Hero, Services, Process, Projects, Testimonials,
 │   │                              # Pricing, About, Experience, FAQ, Contact
-│   ├── chat/                      # ChatWidget, ChatWindow, ChatMessage, QuickReplies, ChatInput
+│   ├── chat/                      # ChatLauncher, ChatWindow (lazy), ChatMessage
 │   ├── shared/                    # SectionHeading, Reveal, TimelineCard, Emphasis
 │   └── ui/                        # shadcn/ui primitives (button, card, input, textarea, …)
 │
@@ -131,7 +131,9 @@ my-portfolio/
 │   ├── motion.ts                  # Shared Framer Motion variants
 │   ├── chat/
 │   │   ├── system-prompt.ts       # Builds the assistant prompt from /content
-│   │   ├── quick-replies.ts       # Suggested questions
+│   │   ├── actions.ts             # Parses [[action]] tags against an allowlist
+│   │   ├── quick-replies.ts       # Suggested questions + offline answers
+│   │   ├── protocol.ts            # Types/constants shared by server and browser
 │   │   └── rate-limit.ts          # Per-IP throttling
 │   └── analytics.ts               # track('cta_click', …) wrapper
 │
@@ -332,6 +334,8 @@ A floating assistant in the bottom-right corner that helps visitors find what th
 
 ### Server route (sketch)
 
+The implemented version is [`app/api/chat/route.ts`](./app/api/chat/route.ts). It also checks the request origin, enables Anthropic's server-side refusal fallback, and appends an error marker so the browser can show an offline answer if a reply fails.
+
 ```ts
 // app/api/chat/route.ts
 import Anthropic from "@anthropic-ai/sdk"
@@ -389,6 +393,8 @@ export async function POST(req: Request) {
 
 ### System prompt (outline)
 
+The real prompt is generated in [`lib/chat/system-prompt.ts`](./lib/chat/system-prompt.ts); this is its shape.
+
 ```
 You are the portfolio assistant for {site.name}, a {site.role}.
 Your job: help visitors understand Vikram's services, work and process, and help
@@ -402,8 +408,8 @@ Rules:
 - When a visitor describes a project, ask (one at a time) for: project type, budget range,
   timeline. Then offer the contact form or booking link.
 - To show a button, end your reply with an action tag on its own line, e.g.
-  [action:navigate:#pricing|See pricing]  [action:open_link:{site.bookingUrl}|Book a call]
-  [action:prefill_contact|Send project details]
+  [[navigate:#pricing|See pricing]]  [[link:{site.bookingUrl}|Book a call]]
+  [[contact|Send project details]]
 - Don't discuss topics unrelated to Vikram's work; politely steer back.
 
 # Services
@@ -571,11 +577,13 @@ Each phase is one or more small PRs and leaves the site deployable.
 - [ ] **Fill in real prices, terms and booking link** (search the code for `TODO(vikram)`)
 
 ### Phase 5 — AI chatbot
-- [ ] `lib/chat/system-prompt.ts` built from content
-- [ ] `app/api/chat/route.ts` with validation, rate limiting, streaming, prompt caching
-- [ ] `ChatWidget` UI (launcher, window, quick replies, streaming, action buttons)
-- [ ] Offline quick-reply fallback; feature flag; mobile full-screen sheet
-- [ ] Test conversations: services, pricing, unknown question, off-topic, lead hand-off
+- [x] `lib/chat/system-prompt.ts` built from content
+- [x] `app/api/chat/route.ts` with validation, same-origin check, rate limiting, streaming, prompt caching, server-side refusal fallback
+- [x] Chat UI in `components/chat/` (launcher, lazy-loaded window, quick replies, streaming, allowlisted action buttons)
+- [x] Offline quick-reply fallback; feature flag; mobile full-screen sheet; lead hand-off pre-fills the contact form
+- [x] Offline-mode tests: quick replies, buttons, hand-off, Escape/focus, persistence across pages
+- [ ] **Add `ANTHROPIC_API_KEY` and test live conversations**: services, pricing, unknown question, off-topic, lead hand-off
+- [ ] Production rate limiting with Upstash Redis (in-memory limiter is per server instance)
 
 ### Phase 6 — Polish & launch
 - [ ] JSON-LD for services, FAQ, case studies; OG image

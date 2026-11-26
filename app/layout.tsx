@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/navbar"
 import Footer from "@/components/layout/footer"
 import { MobileCta } from "@/components/layout/mobile-cta"
 import { AnalyticsListener } from "@/components/layout/analytics-listener"
+import { ChatLauncher } from "@/components/chat/chat-launcher"
 import { ThemeProvider } from "@/components/layout/theme-provider"
 import { site } from "@/content/site"
 import { Poppins } from "next/font/google"
@@ -118,6 +119,7 @@ export default function RootLayout({
           <main id="main">{children}</main>
           <Footer />
           <MobileCta />
+          <ChatLauncher />
         </ThemeProvider>
         <Analytics />
         <AnalyticsListener />
