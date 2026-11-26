@@ -1,24 +1,25 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import Navbar from "@/components/navbar";
-import Footer from "@/components/footer";
-import { Poppins } from 'next/font/google'
+import type { Metadata } from "next"
+import "./globals.css"
+import Navbar from "@/components/layout/navbar"
+import Footer from "@/components/layout/footer"
+import { site } from "@/content/site"
+import { Poppins } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
-import { PersonStructuredData, WebsiteStructuredData } from "@/components/structured-data"
+import { PersonStructuredData, WebsiteStructuredData } from "@/components/seo/structured-data"
 
 const poppins = Poppins({
-  subsets: ['latin'], 
-  weight: ['400', '600'], // Choose weights you need
-  style: ['normal', 'italic'], // Optional styles
-  display: 'swap'
+  subsets: ["latin"],
+  weight: ["400", "600"], // Choose weights you need
+  style: ["normal", "italic"], // Optional styles
+  display: "swap",
 })
 
 export const metadata: Metadata = {
   title: {
-    default: "Vikram Singh | Full-Stack Developer & AI Specialist",
-    template: "%s | Vikram Singh"
+    default: `${site.name} | ${site.role}`,
+    template: `%s | ${site.name}`,
   },
-  description: "Professional Full-Stack Developer and AI Specialist specializing in Next.js, React, TypeScript, and Agentic AI. Available for hire. View my portfolio, projects, and experience in web development.",
+  description: `${site.description} View my portfolio, projects, and experience in web development.`,
   keywords: [
     "Vikram Singh",
     "Full-Stack Developer",
@@ -34,51 +35,51 @@ export const metadata: Metadata = {
     "JavaScript Developer",
     "Node.js Developer",
     "Hire Developer",
-    "Remote Developer"
+    "Remote Developer",
   ],
-  authors: [{ name: "Vikram Singh" }],
-  creator: "Vikram Singh",
-  publisher: "Vikram Singh",
+  authors: [{ name: site.name }],
+  creator: site.name,
+  publisher: site.name,
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://vikrambuilds.site",
-    siteName: "Vikram Singh Portfolio",
-    title: "Vikram Singh | Full-Stack Developer & AI Specialist",
-    description: "Professional Full-Stack Developer and AI Specialist specializing in Next.js, React, TypeScript, and Agentic AI. Available for hire.",
+    url: site.url,
+    siteName: `${site.name} Portfolio`,
+    title: `${site.name} | ${site.role}`,
+    description: site.description,
     images: [
       {
-        url: "https://vikrambuilds.site/images/vikram_.png",
+        url: site.image,
         width: 1200,
         height: 630,
-        alt: "Vikram Singh - Full-Stack Developer",
+        alt: `${site.name} - ${site.role}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vikram Singh | Full-Stack Developer & AI Specialist",
-    description: "Professional Full-Stack Developer and AI Specialist. Available for hire.",
-    creator: "@vikramdotdev",
-    images: ["https://vikrambuilds.site/images/vikram_.png"],
+    title: `${site.name} | ${site.role}`,
+    description: site.description,
+    creator: site.twitterHandle,
+    images: [site.image],
   },
   icons: {
     icon: "/images/po.jpg",
     shortcut: "/images/po.jpg",
     apple: "/images/po.jpg",
   },
-  metadataBase: new URL("https://vikrambuilds.site"),
+  metadataBase: new URL(site.url),
   // Set GOOGLE_SITE_VERIFICATION in the environment (Search Console → HTML tag method).
   ...(process.env.GOOGLE_SITE_VERIFICATION && {
     verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
@@ -88,12 +89,12 @@ export const metadata: Metadata = {
   },
   category: "Portfolio",
   classification: "Personal Portfolio Website",
-};
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en">
@@ -102,11 +103,17 @@ export default function RootLayout({
         <WebsiteStructuredData />
       </head>
       <body className={poppins.className}>
-        <Navbar/>
-        {children}
-         <Analytics />
-        <Footer/>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-purple-600 focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
+        <Analytics />
       </body>
     </html>
-  );
+  )
 }

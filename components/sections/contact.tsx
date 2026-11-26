@@ -5,63 +5,19 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import {
-  Send,
-  CheckCircle,
-  User,
-  Mail,
-  MessageSquare,
-  Github,
-  Linkedin,
-  Twitter,
-  Facebook,
-  Instagram,
-} from "lucide-react"
+import { CheckCircle, Mail, MessageSquare, Send, User } from "lucide-react"
+import { site, socials } from "@/content/site"
+import { icons } from "@/lib/icons"
 
-const socialLinks = [
-  {
-    name: "GitHub",
-    icon: Github,
-    url: "https://github.com/vikramdotcom",
-    color: "hover:text-gray-400",
-    bgColor: "hover:bg-gray-800",
-  },
-  {
-    name: "LinkedIn",
-    icon: Linkedin,
-    url: "https://linkedin.com/in/vikramdotcom",
-    color: "hover:text-blue-400",
-    bgColor: "hover:bg-blue-900/20",
-  },
-  {
-    name: "Twitter",
-    icon: Twitter,
-    url: "https://twitter.com/vikramdotdev",
-    color: "hover:text-sky-400",
-    bgColor: "hover:bg-sky-900/20",
-  },
-  {
-    name: "Facebook",
-    icon: Facebook,
-    url: "https://facebook.com/thaakur.saab",
-    color: "hover:text-blue-500",
-    bgColor: "hover:bg-blue-900/20",
-  },
-  {
-    name: "Instagram",
-    icon: Instagram,
-    url: "https://instagram.com/vikramintech",
-    color: "hover:text-pink-400",
-    bgColor: "hover:bg-pink-900/20",
-  },
-  {
-    name: "Medium",
-    icon: MessageSquare,
-    url: "https://medium.com/@vkram",
-    color: "hover:text-green-400",
-    bgColor: "hover:bg-green-900/20",
-  },
-]
+/** Brand hover styles, keyed by social network name. */
+const socialStyles: Record<string, string> = {
+  GitHub: "hover:text-gray-400 hover:bg-gray-800",
+  LinkedIn: "hover:text-blue-400 hover:bg-blue-900/20",
+  Twitter: "hover:text-sky-400 hover:bg-sky-900/20",
+  Facebook: "hover:text-blue-500 hover:bg-blue-900/20",
+  Instagram: "hover:text-pink-400 hover:bg-pink-900/20",
+  Medium: "hover:text-green-400 hover:bg-green-900/20",
+}
 
 // Formspree form IDs are public (they ship to the browser), so a fallback is safe.
 const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "xpwzljbl"
@@ -71,40 +27,48 @@ const ContactPage = () => {
 
   if (state.succeeded) {
     return (
-      <div className="bg-zinc-900 min-h-screen flex items-center justify-center p-6 hover:border-purple-600/50  transition-all duration-300">
-        <Card className="w-full max-w-md mx-auto p-8 bg-zinc-800/50 border border-zinc-700 shadow-2xl">
-          <CardContent className="text-center space-y-6">
-            <CheckCircle className="w-16 h-16 text-green-400 mx-auto" />
+      <section
+        id="contact"
+        aria-label="Contact"
+        className="flex min-h-screen items-center justify-center bg-zinc-900 p-6"
+      >
+        <Card className="mx-auto w-full max-w-md border border-zinc-700 bg-zinc-800/50 p-8 shadow-2xl">
+          <CardContent className="space-y-6 text-center">
+            <CheckCircle className="mx-auto h-16 w-16 text-green-400" />
             <div className="space-y-3">
-              <h2 className="text-3xl font-bold text-white">Message Sent Successfully!</h2>
-              <p className="text-gray-300 text-lg">Thank you for reaching out. I'll get back to you soon! 😎</p>
+              <h2 className="text-3xl font-bold text-white" role="status">
+                Message Sent Successfully!
+              </h2>
+              <p className="text-lg text-gray-300">Thank you for reaching out. I'll get back to you soon! 😎</p>
             </div>
             <Button
               onClick={() => window.location.reload()}
-              className="mt-6 bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-xl transition-all duration-300"
+              className="mt-6 rounded-xl bg-purple-600 px-8 py-3 text-white transition-all duration-300 hover:bg-purple-700"
             >
-              <Send className="w-4 h-4 mr-2" />
+              <Send className="mr-2 h-4 w-4" />
               Send Another Message
             </Button>
           </CardContent>
         </Card>
-      </div>
+      </section>
     )
   }
 
   return (
-    <div  className="bg-zinc-900 min-h-screen py-16 px-6">
-      <div className="max-w-6xl mx-auto ">
+    <section id="contact" aria-labelledby="contact-title" className="min-h-screen bg-zinc-900 px-6 py-16">
+      <div className="mx-auto max-w-6xl">
         {/* Header */}
-        <div className="text-center mb-12 ">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Get In Touch</h1>
-          <p className="text-gray-400 text-lg">Let's start a conversation and build something amazing together</p>
+        <div className="mb-12 text-center">
+          <h2 id="contact-title" className="mb-4 text-4xl font-bold text-white md:text-5xl">
+            Get In Touch
+          </h2>
+          <p className="text-lg text-gray-400">Let's start a conversation and build something amazing together</p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start ">
+        <div className="grid items-start gap-12 lg:grid-cols-2">
           {/* Contact Form */}
-          <Card className="bg-zinc-800/50 border border-zinc-700 shadow-xl hover:border-purple-600/50  transition-all duration-300">
-            <CardHeader className="text-center pb-6">
+          <Card className="border border-zinc-700 bg-zinc-800/50 shadow-xl transition-all duration-300 hover:border-purple-600/50">
+            <CardHeader className="pb-6 text-center">
               <CardTitle className="text-2xl font-bold text-white">Send a Message</CardTitle>
               <p className="text-gray-400">Fill out the form below and I'll get back to you</p>
             </CardHeader>
@@ -114,14 +78,14 @@ const ContactPage = () => {
                 {/* Name Field */}
                 <div className="space-y-2">
                   <label htmlFor="name" className="flex items-center text-sm font-medium text-gray-300">
-                    <User className="w-4 h-4 mr-2 text-purple-400" />
+                    <User className="mr-2 h-4 w-4 text-purple-400" />
                     Name
                   </label>
                   <Input
                     id="name"
                     type="text"
                     name="name"
-                    className="bg-zinc-700/50 text-white border-zinc-600 focus:border-purple-500 focus:ring-purple-500/20 rounded-lg"
+                    className="rounded-lg border-zinc-600 bg-zinc-700/50 text-white focus:border-purple-500 focus:ring-purple-500/20"
                     required
                     placeholder="Your name"
                   />
@@ -130,14 +94,14 @@ const ContactPage = () => {
                 {/* Email Field */}
                 <div className="space-y-2">
                   <label htmlFor="email" className="flex items-center text-sm font-medium text-gray-300">
-                    <Mail className="w-4 h-4 mr-2 text-purple-400" />
+                    <Mail className="mr-2 h-4 w-4 text-purple-400" />
                     Email Address
                   </label>
                   <Input
                     id="email"
                     type="email"
                     name="email"
-                    className="bg-zinc-700/50 text-white border-zinc-600 focus:border-purple-500 focus:ring-purple-500/20 rounded-lg"
+                    className="rounded-lg border-zinc-600 bg-zinc-700/50 text-white focus:border-purple-500 focus:ring-purple-500/20"
                     required
                     placeholder="your.email@example.com"
                   />
@@ -145,20 +109,20 @@ const ContactPage = () => {
                     prefix="Email"
                     field="email"
                     errors={state.errors}
-                    className="text-red-400 text-sm"
+                    className="text-sm text-red-400"
                   />
                 </div>
 
                 {/* Message Field */}
                 <div className="space-y-2">
                   <label htmlFor="message" className="flex items-center text-sm font-medium text-gray-300">
-                    <MessageSquare className="w-4 h-4 mr-2 text-purple-400" />
+                    <MessageSquare className="mr-2 h-4 w-4 text-purple-400" />
                     Message
                   </label>
                   <Textarea
                     id="message"
                     name="message"
-                    className="bg-zinc-700/50 text-white border-zinc-600 focus:border-purple-500 focus:ring-purple-500/20 min-h-[120px] rounded-lg resize-none"
+                    className="min-h-[120px] resize-none rounded-lg border-zinc-600 bg-zinc-700/50 text-white focus:border-purple-500 focus:ring-purple-500/20"
                     required
                     placeholder="Your message here..."
                   />
@@ -166,7 +130,7 @@ const ContactPage = () => {
                     prefix="Message"
                     field="message"
                     errors={state.errors}
-                    className="text-red-400 text-sm"
+                    className="text-sm text-red-400"
                   />
                 </div>
 
@@ -174,16 +138,16 @@ const ContactPage = () => {
                 <Button
                   type="submit"
                   disabled={state.submitting}
-                  className="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-semibold text-lg transition-all duration-300"
+                  className="w-full rounded-lg bg-purple-600 py-3 text-lg font-semibold text-white transition-all duration-300 hover:bg-purple-700"
                 >
                   {state.submitting ? (
                     <>
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2"></div>
+                      <div className="mr-2 h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
                       Sending...
                     </>
                   ) : (
                     <>
-                      <Send className="w-5 h-5 mr-2" />
+                      <Send className="mr-2 h-5 w-5" />
                       Send Message
                     </>
                   )}
@@ -195,24 +159,24 @@ const ContactPage = () => {
           {/* Social Links & Info */}
           <div className="space-y-2">
             {/* Contact Info */}
-            <Card className="bg-zinc-800/50 border border-zinc-700 shadow-xl hover:border-purple-600/50  transition-all duration-300">
+            <Card className="border border-zinc-700 bg-zinc-800/50 shadow-xl transition-all duration-300 hover:border-purple-600/50">
               <CardHeader>
                 <CardTitle className="text-2xl font-bold text-white">Let's Connect</CardTitle>
                 <p className="text-gray-400">Find me on these platforms</p>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  {socialLinks.map((social) => {
-                    const Icon = social.icon
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                  {socials.map((social) => {
+                    const Icon = icons[social.icon]
                     return (
                       <a
                         key={social.name}
-                        href={social.url}
+                        href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`flex flex-col items-center p-4 rounded-lg bg-zinc-700/30 border border-zinc-600 transition-all duration-300 ${social.bgColor} ${social.color} hover:scale-105 hover:border-zinc-500`}
+                        className={`flex flex-col items-center rounded-lg border border-zinc-600 bg-zinc-700/30 p-4 transition-all duration-300 ${socialStyles[social.name] ?? ""} hover:scale-105 hover:border-zinc-500`}
                       >
-                        <Icon className="w-6 h-6 mb-2" />
+                        <Icon className="mb-2 h-6 w-6" aria-hidden="true" />
                         <span className="text-sm font-medium">{social.name}</span>
                       </a>
                     )
@@ -222,21 +186,26 @@ const ContactPage = () => {
             </Card>
 
             {/* Additional Info */}
-            <Card className="bg-zinc-800/50 border border-zinc-700 shadow-xl hover:border-purple-600/50  transition-all duration-300">
+            <Card className="border border-zinc-700 bg-zinc-800/50 shadow-xl transition-all duration-300 hover:border-purple-600/50">
               <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-white mb-4">Quick Info</h3>
+                <h3 className="mb-4 text-xl font-bold text-white">Quick Info</h3>
                 <div className="space-y-3 text-gray-300">
                   <div className="flex items-center">
-                    <Mail className="w-4 h-4 mr-3 text-purple-400" />
-                    <span>vikram.dev.co@gmail.com</span>
+                    <Mail className="mr-3 h-4 w-4 text-purple-400" />
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="underline-offset-4 hover:text-purple-300 hover:underline"
+                    >
+                      {site.email}
+                    </a>
                   </div>
                   <div className="flex items-center">
-                    <MessageSquare className="w-4 h-4 mr-3 text-purple-400" />
+                    <MessageSquare className="mr-3 h-4 w-4 text-purple-400" />
                     <span>Available for freelance work</span>
                   </div>
                   <div className="flex items-center">
-                    <User className="w-4 h-4 mr-3 text-purple-400" />
-                    <span>Response within 24 hours</span>
+                    <User className="mr-3 h-4 w-4 text-purple-400" />
+                    <span>{site.responseTime}</span>
                   </div>
                 </div>
               </CardContent>
@@ -244,7 +213,7 @@ const ContactPage = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

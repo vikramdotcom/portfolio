@@ -1,44 +1,27 @@
-'use client'
-import React from 'react'
-import HeroSection from '@/components/hero'
-import ProjectsSection from '@/components/projects'
-import AboutMe from '@/components/aboutMe'
-import Form from '@/components/contactMe'
-import SkillsSection from '@/components/skills'
-import WorkExperience from '@/components/experience'
-import Education from '@/components/education'
-import ClientReviews from '@/components/reviews'
+import HeroSection from "@/components/sections/hero"
+import AboutSection from "@/components/sections/about"
+import SkillsSection from "@/components/sections/skills"
+import ProjectsSection from "@/components/sections/projects"
+import TestimonialsSection from "@/components/sections/testimonials"
+import ExperienceSection from "@/components/sections/experience"
+import EducationSection from "@/components/sections/education"
+import ContactSection from "@/components/sections/contact"
 
-const page = () => {
+/**
+ * Home page: a single scrolling page. Each section owns its anchor id
+ * (#home, #about, …) and reads its data from /content.
+ */
+export default function HomePage() {
   return (
-    <div className="scroll-smooth">
-      <section id="home">
-        <HeroSection/>
-      </section>
-
-      <section id="about">
-        <AboutMe/>
-      </section>
-
-      <section id="skills">
-        <SkillsSection />
-      </section>
-
-      <section id="projects">
-        <ProjectsSection/>
-      </section>
-
-      <section id="experience">
-        <ClientReviews/>
-        <WorkExperience/>
-        <Education/>
-      </section>
-
-      <section id="contact">
-        <Form/>
-      </section>
-    </div>
+    <>
+      <HeroSection />
+      <AboutSection />
+      <SkillsSection />
+      <ProjectsSection />
+      <TestimonialsSection />
+      <ExperienceSection />
+      <EducationSection />
+      <ContactSection />
+    </>
   )
 }
-
-export default page

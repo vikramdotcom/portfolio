@@ -104,26 +104,30 @@ my-portfolio/
 │   └── globals.css                # Design tokens (CSS variables)
 │
 ├── components/
-│   ├── layout/                    # Navbar, Footer, MobileMenu, StickyCTA, ThemeToggle
+│   ├── layout/                    # Navbar, Footer (later: StickyCTA, ThemeToggle)
+│   ├── seo/                       # JSON-LD structured data built from /content
 │   ├── sections/                  # Hero, Services, Process, Projects, Testimonials,
 │   │                              # Pricing, About, Experience, FAQ, Contact
 │   ├── chat/                      # ChatWidget, ChatWindow, ChatMessage, QuickReplies, ChatInput
-│   ├── shared/                    # SectionHeading, ProjectCard, TestimonialCard, Badge, Reveal
+│   ├── shared/                    # SectionHeading, Reveal, TimelineCard, Emphasis
 │   └── ui/                        # shadcn/ui primitives (button, card, input, textarea, …)
 │
 ├── content/                       # ← ALL editable content lives here
 │   ├── site.ts                    # Name, tagline, availability, contact, socials, booking URL
 │   ├── services.ts                # Service offerings
 │   ├── packages.ts                # Pricing tiers
+│   ├── about.ts                   # About copy, stats, specializations
 │   ├── projects.ts                # Projects + case-study fields
 │   ├── testimonials.ts
-│   ├── experience.ts · education.ts · skills.ts
+│   ├── experience.ts              # Work history + education
+│   ├── skills.ts
 │   ├── process.ts                 # How I work (steps)
 │   └── faq.ts
 │
 ├── lib/
 │   ├── utils.ts                   # cn() and small helpers
 │   ├── types.ts                   # Shared content types (Project, Service, …)
+│   ├── icons.ts                   # Icon registry: content refers to icons by name
 │   ├── motion.ts                  # Shared Framer Motion variants
 │   ├── chat/
 │   │   ├── system-prompt.ts       # Builds the assistant prompt from /content
@@ -512,7 +516,10 @@ Add these to Vercel → Project → Settings → Environment Variables for produ
 | I want to… | Edit |
 |---|---|
 | Change availability ("Booked until March") | `content/site.ts` → `availability` |
-| Add a project / case study | `content/projects.ts` (add an object; image in `public/images/projects/`) |
+| Add a project / case study | `content/projects.ts` (add an object; image in `public/images/`) |
+| Edit About text, stats or expertise | `content/about.ts` (wrap words in `**…**` to highlight them) |
+| Add a skill | `content/skills.ts` (icon must exist in `lib/icons.ts`) |
+| Add a job or qualification | `content/experience.ts` |
 | Change prices or packages | `content/packages.ts` and `startingPrice` in `content/services.ts` |
 | Add a testimonial | `content/testimonials.ts` |
 | Add an FAQ | `content/faq.ts` (the chatbot and the FAQ section both pick it up) |
@@ -533,14 +540,15 @@ Each phase is one or more small PRs and leaves the site deployable.
 - [x] Replace Google verification placeholder (now `GOOGLE_SITE_VERIFICATION` env); restrict `remotePatterns`; remove `ignoreDuringBuilds`
 - [x] Remove `@next/font`, `react-icons`, `@radix-ui/react-icons`; use lucide-react only
 - [x] Fix lint errors (`next/core-web-vitals` + `next/typescript`)
-- [ ] Add Prettier + Tailwind plugin (deferred to Phase 2 so the reformat lands with the file moves)
+- [x] Add Prettier + Tailwind plugin (landed in Phase 2 with the file moves)
 - [x] Add `.env.example`; move Formspree ID to env
 
 ### Phase 2 — Content layer & structure
-- [ ] Create `lib/types.ts` and `content/*` files; move all data out of components
-- [ ] Reorganize `components/` into `layout/`, `sections/`, `shared/`, `ui/`
-- [ ] Make `app/page.tsx` a Server Component; add `<Reveal>` client wrapper
-- [ ] Remove duplicate routes, add redirects to anchors
+- [x] Create `lib/types.ts`, `lib/icons.ts` and `content/*` files; move all data out of components
+- [x] Reorganize `components/` into `layout/`, `sections/`, `shared/`, `seo/`, `ui/`
+- [x] Make `app/page.tsx` a Server Component; add `<Reveal>` client wrapper (About, Skills, Projects, Experience, Education are now Server Components)
+- [x] Remove duplicate routes, add redirects to anchors
+- [x] Prettier (`npm run format`) and skip-to-content link
 
 ### Phase 3 — Design system & UI/UX
 - [ ] Design tokens + light/dark theme toggle
